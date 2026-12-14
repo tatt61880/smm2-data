@@ -5,6 +5,8 @@ const ids = idsText.split(/\r?\n/).filter((line) => /^\w{3}-\w{3}-\w{3}$/.test(l
 
 const userCodeToName = {};
 const clearsCount = {};
+let uncleared = 0;
+let unknown = 0;
 
 for (let id of ids) {
   id = id.replaceAll('-', '');
@@ -13,10 +15,16 @@ for (let id of ids) {
   try {
     const jsonText = fs.readFileSync(filename, 'utf-8');
     const json = JSON.parse(jsonText);
-    // const attempts = json.attempts;
-    const courseId = json.course_id;
-    if (id !== courseId) {
-      console.error(`${id} !== ${courseId}`);
+    if (id !== json.course_id || !Number.isSafeInteger(json.clears) || json.clears < 0) {
+      throw new Error('Invalid course ID or clear count');
+    }
+    if (json.clears === 0) {
+      uncleared++;
+      continue;
+    }
+    if (!json.first_completer?.code) {
+      console.warn(`${id}: First completer unknown`);
+      continue;
     }
     const firstClearName = json.first_completer.name;
     const firstClearCode = json.first_completer.code;
@@ -34,17 +42,16 @@ for (let id of ids) {
       clearsCount[firstClearCode]++;
     }
   } catch (err) {
-    console.error(`Error: Failed to open ${filename}`);
+    unknown++;
+    console.error(`Error: ${filename}: ${err.message}`);
   }
 }
-
-let count = ids.length;
 
 console.log('ranking for 2020 SMB1');
 for (const userCode of Object.keys(clearsCount).sort((a, b) => clearsCount[b] - clearsCount[a])) {
   const userName = userCodeToName[userCode];
   const userCount = clearsCount[userCode];
   console.log(`${userName}\t${userCount}`);
-  count -= userCount;
 }
-console.log(`Current uncleared levels: ${count}`);
+console.log(`Current uncleared levels: ${uncleared}`);
+console.log(`Levels with unknown clear status: ${unknown}`);

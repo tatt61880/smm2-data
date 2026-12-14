@@ -54,6 +54,7 @@ let count = 0;
 let totalClearCheckTime = 0;
 let totalAttempts = 0;
 let clearedNum = 0;
+let unknownNum = 0;
 const clearedLevels = [];
 for (const id of ids) {
   const idShort = id.replaceAll('-', '');
@@ -63,6 +64,9 @@ for (const id of ids) {
     const jsonText = fs.readFileSync(filename, 'utf-8');
     const json = JSON.parse(jsonText);
 
+    if (!Number.isSafeInteger(json.clears) || json.clears < 0) {
+      throw new Error(`${id}: Unknown clear count`);
+    }
     const levelName = json.name;
     const description = json.description;
     const uploaded = json.uploaded; // 投稿日時の Unix Time
@@ -184,13 +188,14 @@ for (const id of ids) {
     totalClearCheckTime += upload_time;
     totalAttempts += attempts;
 
-    if (clears !== 0) {
-      clearedNum++;
-      clearedLevels.push(id);
+    if (clears > 0) {
       const filenameCleared = `./json_cleared/${idShort}.json`;
       if (!fs.existsSync(filenameCleared)) {
+        fs.mkdirSync('./json_cleared', { recursive: true });
         fs.copyFileSync(filename, filenameCleared);
       }
+      clearedNum++;
+      clearedLevels.push(id);
     }
 
     // if (/トロール/.test(levelName)) {
@@ -220,12 +225,14 @@ for (const id of ids) {
       count++;
     }
   } catch (err) {
+    unknownNum++;
     console.error(`Error: ${err}`);
   }
 }
 
 console.log(`count = ${count}`);
-console.log(`levels which clears !== 0: ${clearedNum}`);
+console.log(`Levels with unknown clear status: ${unknownNum}`);
+console.log(`Cleared levels: ${clearedNum}`);
 for (const levelId of clearedLevels) {
   console.log(`${levelId}`);
 }
