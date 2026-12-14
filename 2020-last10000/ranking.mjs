@@ -8,7 +8,7 @@ const style = process.argv[2];
 const levelNum = process.argv[3];
 
 {
-  const lines = fs.readFileSync('input\\discord-log.txt', 'utf-8').split(/\r?\n/);
+  const lines = fs.readFileSync('input/discord-log.txt', 'utf-8').split(/\r?\n/);
 
   let userName = '';
   let levelId = '';
@@ -50,7 +50,7 @@ const clearedLevels = [];
 const unclearedLevels = [];
 
 {
-  const levelsFile = `input\\level-ids-${style}-last-${levelNum}.txt`;
+  const levelsFile = `input/level-ids-${style}-last-${levelNum}.txt`;
   const lines = fs.readFileSync(levelsFile, 'utf-8').split(/\r?\n/);
 
   for (const line of lines) {
@@ -80,11 +80,12 @@ const unclearedLevels = [];
   }
 }
 
+fs.mkdirSync('output', { recursive: true });
 const totalNum = clearedLevels.length + unclearedLevels.length;
 const unclearedNum = unclearedLevels.length;
 
 {
-  const outputFilename = `output\\ranking-${style}-${totalNum}.txt`;
+  const outputFilename = `output/ranking-${style}-${totalNum}.txt`;
   const fd = fs.openSync(outputFilename, 'w');
 
   const styleInfo = style === 'ALL' ? '' : ` ${style}`;
@@ -112,7 +113,7 @@ const unclearedNum = unclearedLevels.length;
 }
 
 {
-  const outputFilename = 'output\\ranking-temp-uncleared-levels.txt';
+  const outputFilename = 'output/ranking-temp-uncleared-levels.txt';
   const fd = fs.openSync(outputFilename, 'w');
 
   for (const levelId of unclearedLevels) {
@@ -123,7 +124,7 @@ const unclearedNum = unclearedLevels.length;
 }
 
 {
-  const outputFilename = 'output\\ranking-temp-cleared-levels.txt';
+  const outputFilename = 'output/ranking-temp-cleared-levels.txt';
   const fd = fs.openSync(outputFilename, 'w');
 
   for (const levelId of clearedLevels.sort((a, b) => levelsNum[a] - levelsNum[b])) {

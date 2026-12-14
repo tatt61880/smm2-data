@@ -6,7 +6,7 @@ const style = process.argv[2];
 const levelNum = process.argv[3];
 
 {
-  const levelsFile = `input\\level-ids-${style}-last-${levelNum}.txt`;
+  const levelsFile = `input/level-ids-${style}-last-${levelNum}.txt`;
   const lines = fs.readFileSync(levelsFile, 'utf-8').split(/\r?\n/);
 
   for (const line of lines) {

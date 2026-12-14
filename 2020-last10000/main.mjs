@@ -330,7 +330,7 @@ if (dateInfo) {
 }
 
 {
-  const outputFilename = 'output\\date-info.txt';
+  const outputFilename = 'output/date-info.txt';
   const fd = fs.openSync(outputFilename, 'w');
 
   for (const date of [...dateLevelNums.keys()].sort((a, b) => dateLevelNums.get(b) - dateLevelNums.get(a))) {
