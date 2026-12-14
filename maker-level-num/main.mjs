@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const idsText = fs.readFileSync(`./input/maker-ids.txt`, 'utf-8');
+const idsText = fs.readFileSync('./input/maker-ids.txt', 'utf-8');
 const ids = idsText.split(/\r?\n/).filter((line) => /^\w{9}$/.test(line));
 
 const unclearedLevelsCount = {};
@@ -13,7 +13,7 @@ for (const id of ids) {
     const jsonText = fs.readFileSync(filename, 'utf-8');
     const json = JSON.parse(jsonText);
     const courses = json.courses;
-    
+
     let count = 0;
     for (const course of courses) {
       const uploadedTime = course.uploaded_pretty;
@@ -21,7 +21,7 @@ for (const id of ids) {
       const year = ret[0];
       if (userNames[id] !== undefined) {
         if (userNames[id] !== course.uploader.name) {
-          console.warn(`Warning: ${id}\t${userNames[id]} !== ${course.uploader.name}`)
+          console.warn(`Warning: ${id}\t${userNames[id]} !== ${course.uploader.name}`);
         }
       } else {
         userNames[id] = course.uploader.name;
