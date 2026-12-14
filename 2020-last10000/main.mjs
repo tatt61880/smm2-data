@@ -297,7 +297,7 @@ if (makerInfo) {
 
   console.log(`### Levels: Makers (last ${ids.length} levels in ${targetYear})`);
   let sum = 0;
-  for (const levelNum of [...levelNumMap.keys()].sort((a, b) => levelNumMap.get(a) - levelNumMap.get(b))) {
+  for (const levelNum of [...levelNumMap.keys()].sort((a, b) => b - a)) {
     const makerNum = levelNumMap.get(levelNum);
     sum += makerNum;
     if (sum === makerNum) {
