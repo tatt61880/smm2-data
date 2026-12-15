@@ -17,12 +17,8 @@
     "eslint": "eslint \"*.mjs\" \"*/*.mjs\""
   },
   "devDependencies": {
-    "@babel/core": "^7.18.10",
-    "@babel/eslint-parser": "^7.18.9",
-    "eslint": "^8.21.0",
-    "htmlhint": "^1.1.4",
-    "stylelint": "^14.9.1",
-    "stylelint-config-recess-order": "^3.0.0",
-    "stylelint-config-standard": "^26.0.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.8.0",
+    "globals": "^17.6.0"
   }
 }

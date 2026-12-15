@@ -1,5 +1,3 @@
-/* eslint-disable camelcase */
-/* eslint-disable no-unused-vars */
 import fs from 'fs';
 
 const idsText = fs.readFileSync('./output/cleared-levels.txt', 'utf-8');
