@@ -1,5 +1,7 @@
-all: node_modules
+all: node_modules/.package-lock.json
 	npm run eslint
 
-node_modules:
-	npm install
+.PHONY: all
+
+node_modules/.package-lock.json: package.json package-lock.json
+	npm ci
